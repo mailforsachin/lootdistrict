@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Product Management | Loot District</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+    <style>
+        .admin-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .admin-form {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid #e9ecef;
+        }
+        
+        .admin-form h2 {
+            margin-bottom: 1.5rem;
+            color: #2f3640;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #2f3640;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.9rem;
+        }
+        
+        .admin-table th {
+            background: #2f3640;
+            color: white;
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .admin-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .admin-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .product-image-preview {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: #2ed573;
+            color: white;
+        }
+        
+        .status-inactive {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .btn-primary {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background: #e84118;
+        }
+        
+        .btn-secondary {
+            background: #1e90ff;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .btn-danger {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .btn-secondary:hover {
+            background: #0c7ed6;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-container {
+                padding: 1rem;
+            }
+            
+            .admin-table th,
+            .admin-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="/shop">Loot District</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/shop">Shop</a></li>
+                    <li><a href="/admin/products" class="active">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h1>Product Management</h1>
+                <a href="/shop" class="btn-primary">View Store →</a>
+            </div>
+
+            <!-- Add Product Form -->
+            <div class="admin-form">
+                <h2>Add New Product</h2>
+                <form action="/admin/products" method="post">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>SKU *</label>
+                            <input type="text" name="sku" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Name *</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Slug *</label>
+                            <input type="text" name="slug" required>
+                            <small style="color: #666;">URL-friendly name (e.g., naruto-keychain)</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Category</label>
+                            <input type="text" name="category" placeholder="e.g., Keychains, Figures, Stickers">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Price ($) *</label>
+                            <input type="number" step="0.01" name="price" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Inventory</label>
+                            <input type="number" name="inventory" value="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Image URL</label>
+                            <input type="text" name="image_url" placeholder="https://...">
+                        </div>
+                        
+                        <div class="form-group" style="grid-column: 1/-1;">
+                            <label>Description</label>
+                            <textarea name="description" rows="3" placeholder="Product description..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Create Product</button>
+                </form>
+            </div>
+
+            <!-- Existing Products Table -->
+            <h2>Existing Products</h2>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>SKU</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Inventory</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td>{{ product.id }}</td>
+                            <td>
+                                {% if product.image_url %}
+                                    <img src="{{ product.image_url }}" class="product-image-preview" alt="{{ product.name }}">
+                                {% else %}
+                                    <span style="color: #999;">No image</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ product.sku }}</td>
+                            <td><strong>{{ product.name }}</strong></td>
+                            <td>{{ product.category or '-' }}</td>
+                            <td>${{ "%.2f"|format(product.price) }}</td>
+                            <td>{{ product.inventory }}</td>
+                            <td>
+                                {% if product.active %}
+                                    <span class="status-badge status-active">Active</span>
+                                {% else %}
+                                    <span class="status-badge status-inactive">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td class="action-buttons">
+                                <button class="btn-secondary" disabled>Edit</button>
+                                <button class="btn-danger" disabled>Delete</button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>Loot District</h4>
+                    <p>Admin panel – manage products, orders, and inventory.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <p><a href="/shop">Back to Shop</a></p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Loot District. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

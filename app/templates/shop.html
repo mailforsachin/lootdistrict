@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loot District – Anime & Collectibles Store</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="/shop">Loot District</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/shop" class="active">Shop</a></li>
+                    <li><a href="/admin/products">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Unbox the Extraordinary</h1>
+            <p>Anime blind boxes • Pokémon accessories • Sneaker culture • Keychains & stickers</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+                {% if product.image_url %}
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+                {% else %}
+                    <img src="https://placehold.co/400x300/2f3640/white?text=No+Image" alt="No image" class="product-image">
+                {% endif %}
+                <div class="product-info">
+                    <div>
+                        <span class="product-category">{{ product.category or 'Uncategorized' }}</span>
+                        {% if product.inventory > 10 %}
+                            <span class="inventory-badge in-stock">In Stock</span>
+                        {% elif product.inventory > 0 %}
+                            <span class="inventory-badge low-stock">Low Stock ({{ product.inventory }})</span>
+                        {% else %}
+                            <span class="inventory-badge out-stock">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                    <h3 class="product-title">{{ product.name }}</h3>
+                    <p class="product-price">${{ "%.2f"|format(product.price) }}</p>
+                    <p class="product-description">{{ product.description[:80] }}{% if product.description|length > 80 %}...{% endif %}</p>
+                    <a href="/product/{{ product.slug }}" class="btn">View Details →</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>Loot District</h4>
+                    <p>Your premium source for anime collectibles and streetwear accessories.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <p><a href="/shop">Shop</a><br>
+                    <a href="#">About Us</a><br>
+                    <a href="#">Contact</a></p>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <p>Instagram • Twitter • TikTok</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Loot District. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

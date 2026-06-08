@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Environment variables
+.env
+.env.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Backups
+*.bak
+*.broken
+
+# Static files (keep structure but not uploaded images)
+app/static/images/uploads/
+!app/static/images/.gitkeep
+
+# Uvicorn
+uvicorn.pid
+
+# Systemd service file (user-specific)
+*.service
